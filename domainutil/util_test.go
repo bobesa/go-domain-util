@@ -178,6 +178,26 @@ func ExampleDomain() {
 }
 
 // TestDomain tests Domain() function
+func TestFullyQualifiedDomain(t *testing.T) {
+	for _, url := range []string{"blog.example.co.uk.", "https://blog.example.co.uk./path?q=1"} {
+		if got := Domain(url); got != "example.co.uk" {
+			t.Errorf("Domain(%q) = %q, want example.co.uk", url, got)
+		}
+		if got := Subdomain(url); got != "blog" {
+			t.Errorf("Subdomain(%q) = %q, want blog", url, got)
+		}
+		if got := SplitDomain(url); !reflect.DeepEqual(got, []string{"blog", "example", "co.uk"}) {
+			t.Errorf("SplitDomain(%q) = %q", url, got)
+		}
+	}
+	if HasSubdomain("example.com.") {
+		t.Error("a trailing dot is not a subdomain")
+	}
+	if got := Domain("example.com.."); got != "" {
+		t.Errorf("Domain with multiple trailing dots = %q, want empty", got)
+	}
+}
+
 func TestDomain(t *testing.T) {
 	//Test cases
 	cases := map[string]bool{
