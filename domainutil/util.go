@@ -10,7 +10,7 @@ import (
 // If quantity matches the number of subdomains in domain, this function returns true.
 func HasSubdomainQuantity(domain string, quantity int) bool {
 	domainSplit := SplitDomain(domain)
-	if len(domainSplit) - 2 == quantity {
+	if len(domainSplit)-2 == quantity {
 		return true
 	}
 	return false
@@ -147,8 +147,8 @@ func stripURLParts(url string) string {
 		}
 	}
 
-	// Return domain
-	return url
+	// A fully qualified name may end in a single root label.
+	return strings.TrimSuffix(url, ".")
 }
 
 // Protocol returns protocol from given url
